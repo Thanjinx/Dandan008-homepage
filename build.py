@@ -186,6 +186,18 @@ def render(data):
     </div>
   </section>
 
+  <div class="wk-doodle" aria-hidden="true">
+    <svg viewBox="0 0 330 300" fill="none">
+      <path class="sketch" d="M96 236C58 186 66 116 134 76c28-18 50-30 66-48"/>
+      <path class="ink" d="M96 236C58 186 66 116 134 76c28-18 50-30 66-48"/>
+      <path class="ink" d="M200 28 166 34"/>
+      <path class="ink" d="M200 28 188 68"/>
+      <path class="ink thin" d="M176 258c14-4 26-8 38-13"/>
+      <path class="ink thin" d="M186 280c14-3 26-4 40-2"/>
+    </svg>
+    <span class="wk-doodle-tag">周报在这</span>
+  </div>
+
 {weekly}
 
   <section id="about">

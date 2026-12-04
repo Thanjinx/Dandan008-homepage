@@ -749,3 +749,51 @@ a.card:hover .more { text-decoration: underline; text-underline-offset: 3px; }
   .nav a.nav-cta { padding: 5px 8px; letter-spacing: .05em; }
   .nav-inner { gap: 12px; }
 }
+
+/* ===== 右侧空白：漫画风指路 ===== */
+.wk-doodle {
+  position: absolute;
+  top: -16px;
+  right: 34px;
+  width: 330px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 4;
+  animation: doodleBob 7s ease-in-out infinite;
+}
+@keyframes doodleBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-.8deg); }
+}
+.wk-doodle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wk-doodle .ink {
+  stroke: #FFD84D;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(4px 5px 0 rgba(0,0,0,.55));
+}
+.wk-doodle .ink.thin { stroke-width: 4.5; opacity: .85; }
+.wk-doodle .sketch { stroke: #0a0d12; stroke-width: 13; stroke-linecap: round; opacity: .7; }
+.wk-doodle .dot { fill: #FFD84D; }
+.wk-doodle-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-block;
+  padding: 7px 15px 9px;
+  background: #FFD84D;
+  color: #0a0d12;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: .04em;
+  border: 3px solid #0a0d12;
+  transform: rotate(-6deg);
+  box-shadow: 8px 8px 0 rgba(0,0,0,.5);
+  white-space: nowrap;
+}
+@media (max-width: 880px) {
+  .wk-doodle { display: none; }
+}
