@@ -4,6 +4,7 @@
 
 它会做四件事：
   1. 把这一期的 HTML 和它引用的 assets/ 拷进 weekly/<年>-w<期号>/
+     （超过 160KB 的 jpg/png 自动转 WebP 并改写引用）
   2. 在页面里加一句「回周报目录」的浮标（不改原报告的排版）
   3. 更新 weekly/issues.json，重建 weekly/index.html
   4. git add / commit / push，并打印一段可以直接发微信的文案
@@ -89,18 +90,55 @@ def decorate(src, dek):
     return out
 
 
+def to_webp(path, max_w=1600, quality=82, min_kb=160):
+    """把大图转成 WebP：宽超过 max_w 的等比缩小。失败或没变小就保留原图。"""
+    if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+        return None
+    if path.stat().st_size < min_kb * 1024:
+        return None
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    out = path.with_suffix(".webp")
+    try:
+        with Image.open(path) as im:
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGBA" if "A" in im.mode else "RGB")
+            if im.width > max_w:
+                h = round(im.height * max_w / im.width)
+                im = im.resize((max_w, h), Image.LANCZOS)
+            im.save(out, "WEBP", quality=quality, method=6)
+        if out.stat().st_size >= path.stat().st_size:
+            out.unlink()
+            return None
+        path.unlink()
+        return out.name
+    except Exception:
+        if out.exists():
+            out.unlink()
+        return None
+
+
 def copy_assets(src_html, src_dir, dest_dir):
+    """拷图片，顺便把大图压成 WebP，返回 旧引用 -> 新引用 的映射。"""
     dest_assets = dest_dir / "assets"
-    copied, missing = [], []
+    copied, missing, mapping = [], [], {}
     for name in sorted(set(ASSET_RE.findall(src_html))):
         s = src_dir / "assets" / name
         if not s.is_file():
             missing.append(name)
             continue
         dest_assets.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(s, dest_assets / name)
-        copied.append(name)
-    return copied, missing
+        target = dest_assets / name
+        shutil.copy2(s, target)
+        new = to_webp(target)
+        if new:
+            mapping["assets/" + name] = "assets/" + new
+            copied.append(new)
+        else:
+            copied.append(name)
+    return copied, missing, mapping
 
 
 def git(*args, stdin_text=None, timeout=120):
@@ -183,11 +221,22 @@ def main():
         print("\n[dry-run] 会写到 {}".format(dest))
         return
 
-    # 1. 拷正文 + 图片
+    # 1. 拷正文 + 图片（大图转 WebP，省流量、避免手机加载不出来）
     dest.mkdir(parents=True, exist_ok=True)
-    (dest / "index.html").write_text(decorate(raw, dek), encoding="utf-8", newline="\n")
-    copied, missing = copy_assets(raw, src.parent, dest)
-    print("图片  {} 张{}".format(len(copied), "，缺：" + ", ".join(missing) if missing else ""))
+    copied, missing, mapping = copy_assets(raw, src.parent, dest)
+    page = decorate(raw, dek)
+    for old, new in mapping.items():
+        page = page.replace(old, new)
+    (dest / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    print("图片  {} 张{}".format(
+        len(copied),
+        "，缺：" + ", ".join(missing) if missing else "",
+    ))
+    if mapping:
+        print("转码  {} 张转成 WebP".format(len(mapping)))
+        if cover in mapping:
+            cover = mapping[cover]
+            cover_rel = slug + "/" + cover
 
     # 2. 记进 issues.json
     issues = [i for i in load_issues() if i.get("id") != slug]
