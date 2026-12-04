@@ -16,6 +16,10 @@
       "href": "#work"
     },
     {
+      "label": "周报",
+      "href": "weekly/"
+    },
+    {
       "label": "链接",
       "href": "#links"
     }

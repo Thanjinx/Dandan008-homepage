@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+weekly/.last-wechat.txt
+weekly/config.json
