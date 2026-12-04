@@ -17,7 +17,8 @@
     },
     {
       "label": "周报",
-      "href": "weekly/"
+      "href": "weekly/",
+      "cta": true
     },
     {
       "label": "链接",

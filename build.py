@@ -47,6 +47,40 @@ def icon_href(site, prefix=""):
     return prefix + ("" if icon.startswith("/") else "") + icon
 
 
+def latest_issue():
+    """读 weekly/issues.json，取期号最大的一期；没有就返回 None。"""
+    path = ROOT / "weekly" / "issues.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    issues = data.get("issues", data) if isinstance(data, dict) else data
+    if not issues:
+        return None
+    try:
+        return max(issues, key=lambda i: int(i.get("no") or 0))
+    except (TypeError, ValueError):
+        return None
+
+
+def weekly_entry():
+    """首页顶部那条「最新一期周报」，期号与标题自动跟着 issues.json 走。"""
+    it = latest_issue()
+    if not it:
+        return ""
+    href = "weekly/" + str(it.get("file") or "")
+    href = href.rsplit("index.html", 1)[0] or "weekly/"
+    return (
+        '  <a class="wk-strip" href="{}">\n'
+        '    <span class="wk-strip-k">WEEKLY / 每周一期</span>\n'
+        '    <span class="wk-strip-t"><b>第 {} 期</b> · {}</span>\n'
+        '    <span class="wk-strip-go">读这一期 <span class="ar">→</span></span>\n'
+        '  </a>'
+    ).format(esc(href), esc(it.get("no")), esc(it.get("title", "")))
+
+
 def render(data):
     site = data.get("site", {})
     hero = data.get("hero", {})
@@ -55,7 +89,11 @@ def render(data):
     links = data.get("links", {})
 
     nav_html = "\n".join(
-        '      <a href="{}">{}</a>'.format(esc(i.get("href", "#")), esc(i.get("label", "")))
+        (
+            '      <a class="nav-cta" href="{}">{}<span class="nav-cta-dot" aria-hidden="true"></span></a>'
+            if i.get("cta")
+            else '      <a href="{}">{}</a>'
+        ).format(esc(i.get("href", "#")), esc(i.get("label", "")))
         for i in data.get("nav", [])
     )
 
@@ -111,6 +149,8 @@ def render(data):
         )
     links_html = "\n".join(link_rows)
 
+    weekly_html = weekly_entry()
+
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -145,6 +185,8 @@ def render(data):
 {buttons}
     </div>
   </section>
+
+{weekly}
 
   <section id="about">
     <h2 data-piece>{about_title}</h2>
@@ -277,6 +319,7 @@ function legacyCopy(text, done) {{
         t2=esc(hero.get("title_2", "")),
         lede=esc(hero.get("lede", "")),
         buttons=buttons_html,
+        weekly=weekly_html,
         about_title=esc(about.get("title", "")),
         paragraphs=paragraphs_html,
         facts=facts_html,
