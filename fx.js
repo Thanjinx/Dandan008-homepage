@@ -220,6 +220,8 @@
   // 文字类元素按「文字实际占的框」走，别框一整个通栏
   const TEXTY = /^(H1|H2|H3|P|LI|A)$/;
   const boxOf = el => {
+    // 整条通栏的块（比如周报横条）：框住整条，而不是只框住里面的字
+    if (el.classList.contains('wk-strip')) return rectOf(el);
     if (TEXTY.test(el.tagName)) {
       const range = document.createRange();
       range.selectNodeContents(el);

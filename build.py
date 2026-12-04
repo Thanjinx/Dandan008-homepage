@@ -73,7 +73,7 @@ def weekly_entry():
     href = "weekly/" + str(it.get("file") or "")
     href = href.rsplit("index.html", 1)[0] or "weekly/"
     return (
-        '  <a class="wk-strip" href="{}">\n'
+        '  <a class="wk-strip" data-piece href="{}">\n'
         '    <span class="wk-strip-k">WEEKLY / 每周一期</span>\n'
         '    <span class="wk-strip-t"><b>第 {} 期</b> · {}</span>\n'
         '    <span class="wk-strip-go">读这一期 <span class="ar">→</span></span>\n'
