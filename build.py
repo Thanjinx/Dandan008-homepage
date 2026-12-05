@@ -159,6 +159,7 @@ def render(data):
 <title>{title}</title>
 <link rel="icon" href="{icon}" />
 <link rel="stylesheet" href="style.css" />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>
 </head>
 <body>
 <!-- 本文件由 build.py 从 content.json 生成；改文字请用 编辑.bat -->
@@ -437,6 +438,7 @@ def render_page(site, page, notes=None):
 <title>{title} · {brand}</title>
 <link rel="icon" href="{icon}" />
 <link rel="stylesheet" href="../style.css" />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>
 </head>
 <body>
 <header class="nav">

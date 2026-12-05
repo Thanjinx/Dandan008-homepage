@@ -130,6 +130,7 @@ def render(issues):
 {icon}
 <link rel="stylesheet" href="../style.css" />
 <link rel="stylesheet" href="weekly.css" />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>
 </head>
 <body class="wk-page">
 <!-- 本文件由 weekly/build_weekly.py 从 weekly/issues.json 生成；加一期请用 publish.py -->

@@ -53,6 +53,11 @@ transition:color .2s,border-color .2s,box-shadow .2s}
 </style>
 """
 
+ANALYTICS = (
+    '<script defer src="https://cloud.umami.is/script.js" '
+    'data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>\n'
+)
+
 ASSET_RE = re.compile(r"assets/([A-Za-z0-9_\-.]+\.(?:jpe?g|png|webp|gif|svg|avif))", re.I)
 
 
@@ -85,6 +90,8 @@ def decorate(src, dek):
             count=1,
             flags=re.I,
         )
+    if "data-website-id" not in out:
+        out = re.sub(r"</head>", ANALYTICS + "</head>", out, count=1, flags=re.I)
     if "wk-back" not in out:
         out = re.sub(r"</body>", BACK_BAR + "</body>", out, count=1, flags=re.I)
     return out
