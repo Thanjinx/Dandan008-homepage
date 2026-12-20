@@ -430,6 +430,13 @@ def render_page(site, page, notes=None):
     paras = "\n".join(
         "  <p>{}</p>".format(esc(t)) for t in str(page.get("body", "")).split("\n") if t.strip()
     )
+    page_links = "\n".join(
+        '  <p><a class="btn primary" href="{}" target="_blank" rel="noopener noreferrer">{}</a></p>'.format(
+            esc(item["href"]), esc(item["label"])
+        )
+        for item in (page.get("links") or [])
+        if item.get("href", "").startswith("https://") and item.get("label")
+    )
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -451,7 +458,7 @@ def render_page(site, page, notes=None):
   <p class="eyebrow">{tag}</p>
   <h1>{title}</h1>
   <p class="lede">{lede}</p>
-{paras}
+{paras}{page_links}
   <p class="back"><a class="btn ghost" href="../index.html">返回首页</a></p>
 {shelf}
 </main>
@@ -466,6 +473,7 @@ def render_page(site, page, notes=None):
         tag=esc(page.get("tag", "")),
         lede=esc(page.get("lede", "")),
         paras=paras,
+        page_links=page_links,
         shelf=shelf_html(notes) if page.get("id") == "notes" else "",
         footer=esc(site.get("footer", "")),
     )
