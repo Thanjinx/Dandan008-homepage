@@ -1,6 +1,22 @@
 {
   "issues": [
     {
+      "id": "2026-w51",
+      "no": 51,
+      "date": "2026-12-20",
+      "range": "12.14 — 12.20",
+      "title": "AI 很便宜，AI 很贵",
+      "dek": "Gemini Helium 把同等能力的成本打到最强对手的三分之一；OpenAI 的新智能体 Skydive 最快模式每小时烧掉 1200 美元；200 亿美元的融资还在遇冷。这周的 AI，一边降价，一边露怯。",
+      "tags": [
+        "AI",
+        "经济",
+        "人文"
+      ],
+      "cover": "2026-w51/assets/w51/cover_servers.webp",
+      "file": "2026-w51/index.html",
+      "source": "D:\\周报\\本周周报.html"
+    },
+    {
       "id": "2026-w49",
       "no": 49,
       "date": "2026-12-04",

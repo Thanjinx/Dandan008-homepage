@@ -33,7 +33,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import date
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
 WK = ROOT / "weekly"
@@ -58,7 +58,7 @@ ANALYTICS = (
     'data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>\n'
 )
 
-ASSET_RE = re.compile(r"assets/([A-Za-z0-9_\-.]+\.(?:jpe?g|png|webp|gif|svg|avif))", re.I)
+ASSET_RE = re.compile(r"assets/((?:[A-Za-z0-9_\-.]+/)*[A-Za-z0-9_\-.]+\.(?:jpe?g|png|webp|gif|svg|avif))", re.I)
 
 
 def load_issues():
@@ -128,21 +128,23 @@ def to_webp(path, max_w=1600, quality=82, min_kb=160):
 
 
 def copy_assets(src_html, src_dir, dest_dir):
-    """拷图片，顺便把大图压成 WebP，返回 旧引用 -> 新引用 的映射。"""
+    """拷图片，顺便把大图压成 WebP，返回 旧引用 -> 新引用 的映射。支持 assets/ 下的子目录。"""
     dest_assets = dest_dir / "assets"
     copied, missing, mapping = [], [], {}
     for name in sorted(set(ASSET_RE.findall(src_html))):
-        s = src_dir / "assets" / name
+        rel = PurePosixPath(name)
+        s = src_dir / "assets" / rel
         if not s.is_file():
             missing.append(name)
             continue
-        dest_assets.mkdir(parents=True, exist_ok=True)
-        target = dest_assets / name
+        target = dest_assets / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(s, target)
         new = to_webp(target)
         if new:
-            mapping["assets/" + name] = "assets/" + new
-            copied.append(new)
+            new_ref = (rel.parent / new).as_posix()
+            mapping["assets/" + name] = "assets/" + new_ref
+            copied.append(new_ref)
         else:
             copied.append(name)
     return copied, missing, mapping
@@ -288,7 +290,8 @@ def main():
     wechat = "【周报 · 第 {} 期】{}\n{}\n{}".format(args.no, title, dek, public)
 
     # 5. git
-    add = git("add", "-A")
+    # 只提交 weekly/ 下的周报文件，不把仓库里别的在改内容一起卷进来
+    add = git("add", "weekly")
     if add.returncode != 0:
         sys.exit("git add 失败：\n" + add.stderr)
     staged = git("diff", "--cached", "--name-only")

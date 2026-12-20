@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本周周报 · 2026 第 51 周</title>
+<meta name="description" content="2026 年 12 月 14 日至 20 日：AI 降价与涨价、原油站上 90 美元、日本加息、1215 件玉器。">
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#F4F2EA;
+  --paper-2:#EAE6D9;
+  --ink:#16191A;
+  --ink-soft:#2C2F2C;
+  --muted:#5E6058;
+  --rule:#D2CDBE;
+  --dark:#0F1312;
+  --dark-2:#151A18;
+  --accent:#B8322A;
+  --ai:#2F4F6F;
+  --econ:#8A6A3C;
+  --culture:#7A4550;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --latin:"Didot","Bodoni MT","Georgia","Times New Roman",serif;
+  --page:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ reading progress ============ */
+.progress{position:fixed;inset:0 0 auto 0;height:2px;background:transparent;z-index:60}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+
+/* ============ left rail ============ */
+.rail{
+  position:fixed;inset:0 auto 0 0;width:64px;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:22px 0 26px;
+  background:rgba(244,242,234,.86);
+  backdrop-filter:blur(8px);
+  border-right:1px solid var(--rule);
+}
+.rail-mark{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.rail-mark span{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.3em}
+.rail-mark em{font-family:var(--latin);font-style:normal;font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.rail-nav{display:flex;flex-direction:column;gap:18px}
+.rail-nav a{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  text-decoration:none;color:var(--muted);
+  font-size:10.5px;letter-spacing:.1em;
+}
+.rail-nav .dot{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;transition:background .25s,transform .25s}
+.rail-nav a:hover,.rail-nav a:focus-visible{color:var(--ink)}
+.rail-nav a.active{color:var(--accent)}
+.rail-nav a.active .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.35)}
+.rail-nav .txt{writing-mode:vertical-rl;letter-spacing:.22em}
+.rail-date{font-family:var(--latin);font-size:10px;line-height:1.5;letter-spacing:.06em;color:var(--muted);text-align:center}
+
+/* ============ cover ============ */
+.cover{
+  position:relative;min-height:100svh;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  background:var(--dark);color:var(--paper);
+  overflow:hidden;
+}
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(244,242,234,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(244,242,234,.05) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:linear-gradient(105deg,#000 0%,transparent 72%);
+  -webkit-mask-image:linear-gradient(105deg,#000 0%,transparent 72%);
+}
+.cover-copy{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:space-between;gap:48px;
+  padding:34px clamp(24px,4.6vw,64px) 46px;
+}
+.cover-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  font-size:11.5px;letter-spacing:.16em;color:#9FA398;
+}
+.cover-meta .issue{color:var(--paper);border:1px solid rgba(244,242,234,.3);padding:4px 10px;letter-spacing:.2em}
+.cover-meta .tag{margin-left:auto;color:#7E837A}
+.cover-title{margin-top:auto}
+.eyebrow{
+  margin:0 0 18px;
+  font-size:12px;letter-spacing:.34em;color:#9FA398;
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:rgba(244,242,234,.22);max-width:120px}
+.cover h1{
+  margin:0;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(62px,8.6vw,136px);
+  line-height:1.02;letter-spacing:-.035em;
+  font-feature-settings:"palt" 1;
+}
+.cover h1 span{display:block;animation:lineUp 1s cubic-bezier(.2,.7,.2,1) both}
+.cover h1 span:nth-child(2){animation-delay:.09s;color:#E9E4D3}
+.cover h1 span:last-child{color:#E9E4D3}
+@keyframes lineUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.cover .dek{
+  max-width:34em;margin:26px 0 0;
+  font-size:16.5px;line-height:1.9;color:#C9C8BB;
+}
+.cover .dek b{color:#F4F2EA;font-weight:600}
+.cover-index{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid rgba(244,242,234,.18);
+}
+.cover-index li{border-right:1px solid rgba(244,242,234,.14);padding:16px 20px 0 0}
+.cover-index li:last-child{border-right:0}
+.cover-index li:not(:first-child){padding-left:20px}
+.cover-index .k{display:block;font-size:10.5px;letter-spacing:.22em;color:#8B9086;margin-bottom:6px}
+.cover-index .t{display:block;font-family:var(--serif);font-size:17px;line-height:1.5;color:#EDE9DB}
+
+.cover-photo{position:relative;margin:0;overflow:hidden}
+.cover-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:52% 60%;
+  filter:grayscale(1) contrast(1.08) brightness(.82);
+  transform:scale(1.04);
+  animation:coverSettle 1.6s cubic-bezier(.2,.7,.2,1) both;
+}
+.cover-photo::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:#12324A;mix-blend-mode:color;opacity:.75;
+}
+.cover-photo::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,var(--dark) 0%,rgba(15,19,18,.72) 12%,rgba(15,19,18,.06) 46%,rgba(15,19,18,.35) 100%),
+             linear-gradient(0deg,rgba(15,19,18,.85) 0%,transparent 34%);
+}
+.cover-photo figcaption{
+  position:absolute;z-index:3;left:auto;right:24px;bottom:22px;
+  max-width:19em;text-align:right;
+  font-size:11px;line-height:1.65;color:#B9BBAE;
+}
+.cover-photo figcaption span{display:block;color:#7C8177;margin-top:2px;letter-spacing:.04em}
+@keyframes coverSettle{from{transform:scale(1.1);opacity:.5}to{transform:scale(1.04);opacity:1}}
+
+/* ============ shell ============ */
+.wrap{max-width:var(--page);margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+main{margin-left:64px}
+
+/* ============ intro ============ */
+.intro{
+  display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px;
+  padding:78px clamp(20px,4vw,44px) 84px;border-bottom:1px solid var(--rule);
+}
+.intro-label{font-size:11.5px;letter-spacing:.3em;color:var(--muted);padding-top:10px}
+.intro-body p{margin:0 0 18px}
+.intro-body p:last-child{margin-bottom:0}
+.intro .lede{
+  font-family:var(--serif);font-size:clamp(21px,2.3vw,28px);line-height:1.75;
+  letter-spacing:.01em;color:var(--ink);max-width:36em;
+}
+.intro p{max-width:38em;color:var(--ink-soft)}
+
+/* ============ chapter ============ */
+.chapter{padding:86px clamp(20px,4vw,44px) 40px;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.chapter-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px;align-items:start;margin-bottom:56px}
+.chapter-aside{position:sticky;top:34px;display:flex;align-items:baseline;gap:12px}
+.chapter-aside .num{font-family:var(--latin);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.chapter-aside .name{font-size:11.5px;letter-spacing:.28em;color:var(--muted)}
+.chapter h2{
+  margin:0 0 20px;text-wrap:balance;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(34px,4.6vw,58px);
+  line-height:1.22;letter-spacing:-.02em;
+  font-feature-settings:"palt" 1;
+}
+.chapter-dek{margin:0;max-width:34em;font-size:17px;line-height:1.85;color:var(--muted)}
+.chapter-body{padding-left:220px}
+
+/* article */
+.article{max-width:760px;padding:32px 0 10px;border-top:1px solid var(--rule)}
+.article:first-child{border-top:0;padding-top:0}
+.article h3{
+  margin:0 0 12px;text-wrap:balance;
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(23px,2.4vw,30px);line-height:1.42;letter-spacing:-.01em;
+}
+.article p{margin:0 0 10px;font-size:16.5px;line-height:1.92;color:var(--ink-soft)}
+.article p:last-of-type{margin-bottom:0}
+.article strong{font-weight:600;color:var(--ink);background:linear-gradient(transparent 68%,rgba(184,50,42,.16) 0)}
+.why{
+  margin:20px 0 0;padding:14px 18px 15px;
+  background:var(--paper-2);
+  border-left:2px solid var(--sec,var(--accent));
+  font-size:14.5px;line-height:1.85;color:#3B3E39;
+}
+.why b{
+  display:block;margin-bottom:5px;
+  font-size:10.5px;letter-spacing:.26em;font-weight:600;
+  color:var(--sec,var(--accent));
+}
+.chapter-body > .article + .article{margin-top:34px}
+.article--photo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start}
+.article--photo figure{margin:0}
+.article--photo h3{margin-top:-4px}
+
+/* figures */
+figure{margin:0}
+.ph{width:100%;filter:grayscale(1) contrast(1.06) brightness(.97)}
+figcaption{
+  margin-top:10px;font-size:11.5px;line-height:1.7;color:var(--muted);
+  padding-top:8px;border-top:1px solid var(--rule);
+}
+figcaption span{color:#6F7167}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%}
+
+/* ============ chart ============ */
+.spread{margin:34px 0 6px;padding:26px 26px 22px;border:1px solid var(--rule);background:#EFECE1}
+.spread-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.spread-head h4{margin:0;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.01em}
+.spread-head span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:88px minmax(0,1fr) 64px;align-items:center;gap:14px}
+.bar-row .lbl{font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.bar-track{position:relative;height:9px;background:#DFDACA}
+.bar-track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:#BDB8A6}
+.bar-fill{position:absolute;top:0;bottom:0;left:50%;width:var(--w);background:var(--accent)}
+.bar-fill.neg{left:auto;right:50%;background:#5F7166}
+.bar-row .val{font-family:var(--latin);font-size:13px;text-align:right;letter-spacing:.02em}
+.bar-row .val.neg{color:#5F7166}
+.spread-note{margin:16px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* ============ stats band ============ */
+.stats{background:var(--dark-2);color:var(--paper);margin-top:0}
+.stats-inner{
+  max-width:var(--page);margin:0 auto;padding:64px clamp(20px,4vw,44px) 58px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+}
+.stat{padding:0 22px;border-left:1px solid rgba(244,242,234,.16)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{
+  display:block;font-family:var(--serif);font-weight:600;
+  font-size:clamp(30px,3.6vw,46px);line-height:1.15;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.stat b em{font-style:normal;font-size:.55em;margin-left:2px;letter-spacing:0}
+.stat span{display:block;margin-top:10px;font-size:12px;line-height:1.65;color:#A9AB9F}
+.stats-title{
+  max-width:var(--page);margin:0 auto;padding:0 clamp(20px,4vw,44px) 26px;
+  font-size:11px;letter-spacing:.3em;color:#8B9086;
+}
+.stats-wrap{padding-top:56px}
+
+/* ============ pull quote ============ */
+.quote{
+  max-width:880px;margin:0 auto;padding:96px clamp(20px,4vw,44px) 88px;
+  border-bottom:1px solid var(--rule);
+}
+.quote p{
+  margin:0;font-family:var(--serif);font-weight:400;
+  font-size:clamp(26px,3.3vw,42px);line-height:1.6;letter-spacing:-.01em;
+}
+.quote p::before{content:"“";color:var(--accent);margin-right:.06em}
+.quote p::after{content:"”";color:var(--accent);margin-left:.04em}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+/* ============ next week ============ */
+.next{padding:78px clamp(20px,4vw,44px) 70px;border-bottom:1px solid var(--rule)}
+.next-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:26px}
+.next-head h2{margin:0;font-family:var(--serif);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.01em}
+.next-head span{font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.next ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.next li{
+  display:grid;grid-template-columns:120px minmax(0,1fr);gap:26px;align-items:baseline;
+  padding:16px 0;border-bottom:1px solid var(--rule);
+}
+.next time{font-family:var(--latin);font-size:15px;color:var(--accent);letter-spacing:.04em}
+.next .what{font-size:16px;line-height:1.7;color:var(--ink-soft)}
+.next .what small{display:inline;color:var(--muted);font-size:13px;margin-left:10px}
+
+/* ============ sources ============ */
+.sources{padding:64px 0 70px;background:#EFECE1}
+.sources h2{
+  margin:0 0 6px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;
+}
+.sources .note{margin:0 0 26px;font-size:12px;color:var(--muted)}
+.sources ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 44px;
+  counter-reset:src;
+}
+.sources li{
+  counter-increment:src;
+  padding:12px 0;border-top:1px solid var(--rule);
+  font-size:13px;line-height:1.7;color:var(--ink-soft);
+  display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;
+}
+.sources li::before{content:counter(src,decimal-leading-zero);font-family:var(--latin);font-size:11px;color:var(--muted);padding-top:2px}
+.sources a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.sources a:hover,.sources a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.sources a span{display:block;font-size:11px;color:#6F7167;margin-top:1px}
+
+.foot{
+  padding:26px clamp(20px,4vw,44px) 34px;background:#EFECE1;border-top:1px solid var(--rule);
+  font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;
+}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .rail{display:none}
+  main{margin-left:0}
+  .cover{margin-left:0}
+  .chapter-body{padding-left:0}
+  .chapter-head{grid-template-columns:1fr;gap:18px}
+  .chapter-aside{position:static}
+  .intro{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:820px){
+  .cover{grid-template-columns:1fr;min-height:auto}
+  .cover-copy{padding:26px 22px 34px;gap:34px;order:2}
+  .cover-photo{order:1;height:42svh;min-height:260px}
+  .cover-photo figcaption{left:22px;right:22px;text-align:left;max-width:none;bottom:14px}
+  .cover-photo::after{background:linear-gradient(0deg,var(--dark) 0%,rgba(15,19,18,.15) 60%)}
+  .cover h1{font-size:clamp(54px,15vw,84px)}
+  .cover-index{grid-template-columns:1fr;border-top:1px solid rgba(244,242,234,.18)}
+  .cover-index li{border-right:0;border-bottom:1px solid rgba(244,242,234,.12);padding:12px 0!important}
+  .cover-index li:last-child{border-bottom:0}
+  .stats-inner{grid-template-columns:1fr 1fr;gap:28px 0}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat{padding-left:18px}
+  .article--photo{grid-template-columns:1fr;gap:20px}
+  .portrait img{aspect-ratio:16/10;object-position:50% 20%}
+  .sources ol{grid-template-columns:1fr}
+  .next li{grid-template-columns:88px minmax(0,1fr);gap:16px}
+  .bar-row{grid-template-columns:74px minmax(0,1fr) 56px;gap:10px}
+}
+@media (max-width:520px){
+  body{font-size:15.5px}
+  .intro{padding-block:54px 58px}
+  .chapter{padding-block:60px 30px}
+  .quote{padding:64px 22px 62px}
+  .stats-inner{grid-template-columns:1fr;gap:26px}
+  .stat{border-left:0;padding-left:0;border-top:1px solid rgba(244,242,234,.14);padding-top:18px}
+  .stat:first-child{border-top:0;padding-top:0}
+}
+
+/* ============ a11y ============ */
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ============ print ============ */
+@media print{
+  .rail,.progress{display:none}
+  main{margin-left:0}
+  body{background:#fff}
+  .cover{min-height:auto;page-break-after:always}
+  .stats,.sources{background:#fff;color:var(--ink)}
+  .stat span,.stats-title{color:var(--muted)}
+  .chapter{page-break-inside:avoid}
+}
+
+/* ============ week 51 extras ============ */
+.wide{margin:20px 0 20px}
+.wide img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.news{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
+.news li{
+  display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;
+  padding:13px 0;border-bottom:1px solid var(--rule);
+  font-size:15.5px;line-height:1.8;color:var(--ink-soft);
+}
+.news li b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:14.5px;padding-top:1px}
+.news li em{font-style:normal;color:var(--ink);font-weight:600}
+@media (max-width:520px){.news li{grid-template-columns:1fr;gap:2px}}
+.cover-photo img{object-position:82% 50%}
+@media (max-width:520px){.spread{padding:20px 16px 18px}.spread-head{flex-wrap:wrap;gap:4px 12px}.spread-head h4{font-size:16px}.spread-head span{font-size:10.5px;white-space:nowrap}}
+
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2a705168-afc9-4793-9fb2-a134ac0ae9bf"></script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<aside class="rail" aria-label="章节导航">
+  <a class="rail-mark" href="#top"><span>周报</span><em>W51</em></a>
+  <nav class="rail-nav">
+    <a href="#ai"><span class="dot"></span><span class="txt">人工智能</span></a>
+    <a href="#economy"><span class="dot"></span><span class="txt">经济</span></a>
+    <a href="#culture"><span class="dot"></span><span class="txt">人文</span></a>
+  </nav>
+  <div class="rail-date">2026<br>12.20</div>
+</aside>
+
+<main id="top">
+
+  <!-- ================= COVER ================= -->
+  <header class="cover">
+    <div class="cover-copy">
+      <div class="cover-meta">
+        <span class="issue">第 51 周</span>
+        <span>2026.12.14 — 12.20</span>
+        <span class="tag">每周一份，只留重要的</span>
+      </div>
+
+      <div class="cover-title">
+        <p class="eyebrow">本周关键词</p>
+        <h1><span>AI 很便宜</span><span>AI 很贵</span></h1>
+        <p class="dek">
+          Gemini Helium 把同等能力的成本打到最强对手的三分之一；OpenAI 的新智能体 Skydive 最快模式每小时烧掉 1200 美元；
+          200 亿美元的融资还在遇冷。<b>这周的 AI，一边降价，一边露怯。</b>
+        </p>
+      </div>
+
+      <ul class="cover-index">
+        <li><span class="k">人工智能</span><span class="t">模型降价，账单涨价</span></li>
+        <li><span class="k">经济</span><span class="t">原油和股票齐涨</span></li>
+        <li><span class="k">人文</span><span class="t">1215 件玉器，和一部复联 5</span></li>
+      </ul>
+    </div>
+
+    <figure class="cover-photo">
+      <img src="assets/w51/cover_servers.webp" alt="数据中心里成排的服务器">
+      <figcaption>服务器机房。算力越来越便宜，但“让 AI 干活”的账单越来越贵。<span>图 / Wikimedia Commons</span></figcaption>
+    </figure>
+  </header>
+
+  <!-- ================= INTRO ================= -->
+  <section class="intro wrap">
+    <div class="intro-label">编者按</div>
+    <div class="intro-body">
+      <p class="lede">
+        这周有两条线同时拐弯。AI 的单价在跌：Gemini Helium 用三分之一的成本追平最强对手；用 AI 的账单却在涨：
+        OpenAI 的电脑智能体干一小时，最快模式要 1200 美元，200 亿美元融资也还没募完。另一边，市场重新开始冒险：
+        布油站上 90 美元，美股周线全涨，黄金反倒跌了。
+      </p>
+      <p>
+        下面按人工智能、经济、人文三块讲。每块只留最重要的几条，能一句话说清就不写两段；每条后面附一句“为什么重要”，
+        方便你直接拿去跟人聊。所有数字都标了出处，文末可查。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= AI ================= -->
+  <section class="chapter wrap" id="ai" style="--sec:var(--ai)">
+    <div class="chapter-head">
+      <div class="chapter-aside"><span class="num">01</span><span class="name">人工智能</span></div>
+      <div class="chapter-title">
+        <h2>模型在降价，<br>账单在涨价</h2>
+        <p class="chapter-dek">能力打平之后，价格成了新的胜负手；而“能干活”的 AI，先学会了怎么烧钱。</p>
+      </div>
+    </div>
+
+    <div class="chapter-body">
+      <article class="article article--photo">
+        <figure class="portrait">
+          <img class="ph" src="assets/w51/altman.webp" alt="OpenAI 首席执行官山姆·奥特曼">
+          <figcaption>山姆·奥特曼。OpenAI 的 200 亿美元融资至今没有关账。<span>图 / Wikimedia Commons</span></figcaption>
+        </figure>
+        <div>
+          <h3>OpenAI：200 亿美元融资遇冷，对手一周涨了 27%</h3>
+          <p>
+            据界面新闻 12 月 18 日报道，OpenAI 的 200 亿美元融资仍未完成：11 月初已完成约 110 亿美元，剩下的钱不好募。
+            四季度收入不及预期，现金消耗又高，一些客户对新模型的反响也一般，部分投资者开始把目光转向 Anthropic。
+          </p>
+          <p>
+            同一天平的另一头，Anthropic 上市后市值站稳 <strong>2 万亿美元</strong>，本周涨 27.48%，下周将纳入纳斯达克 100 指数，
+            被动买入估算约 190 亿美元。
+          </p>
+          <div class="why"><b>为什么重要</b>同样是 AI 公司，市场开始分清“会赚钱的”和“只会烧钱的”。估值不再按故事给，按现金流给。</div>
+        </div>
+      </article>
+
+      <article class="article">
+        <h3>Skydive：会操作电脑的 AI，最快每小时 1200 美元</h3>
+        <p>
+          12 月 14 日，OpenAI 发布实时电脑智能体 Skydive：能听懂语音、看懂屏幕、操控软件，响应速度最高是人类的 26 倍。
+          在 OSWorld 2.1 基准上，它把单项任务从约 11 分钟缩到约 2 分钟，而人类的中位数是 96 分钟。
+        </p>
+        <p>
+          更值得看的是价格。它不单独收费，而是消耗 ChatGPT 的积分额度：最快模式每分钟 500 积分，按每积分 0.04 美元折算，
+          一小时约 <strong>1200 美元</strong>；默认模式约 120 美元/小时。作为对照，美国 11 月私营部门平均时薪是 38.10 美元。
+        </p>
+        <div class="why"><b>为什么重要</b>智能体从“演示”走进“车间”，第一个拦路虎不是能力，是账单。麦肯锡的调研里，80% 的受访者说 AI 提升了个人效率，只有 37% 说对企业利润有贡献——差别就在成本。</div>
+      </article>
+
+      <article class="article">
+        <h3>谷歌吃下 10 亿美元罚单：AI 进校园，先立规矩</h3>
+        <p>
+          谷歌与美国联邦贸易委员会（FTC）达成和解：在允许 13 岁以下儿童使用 Gemini 聊天机器人之前，谷歌没有充分告知家长并取得同意。
+          罚单 <strong>10 亿美元</strong>，是《儿童在线隐私保护法》（COPPA）史上最高的一笔。
+        </p>
+        <p>
+          和解还附了整改条件：向学校提供不含 AI 聊天的搜索版本，并允许家长和学校禁用部分 AI 功能。
+        </p>
+        <div class="why"><b>为什么重要</b>这是监管第一次用天价罚单给“AI 进校园”定规矩。卖给孩子的 AI 功能，默认该开还是默认该关？答案正在变。</div>
+      </article>
+
+      <article class="article">
+        <h3>同一天平：Gemini Helium 追平最强对手，成本只要三分之一</h3>
+        <p>
+          12 月 18 日，Google DeepMind 发布 Gemini Helium。在 Artificial Analysis 综合智能指数 v5.1 上，它拿到 <strong>55 分</strong>，
+          追平 Claude Opus 5.5，略高于 GPT-6.2 Sol 的 54 分；平均每个测试任务成本约 <strong>3.8 美元</strong>，
+          对手是 11.99 美元，约为 32%。
+        </p>
+        <p>
+          在 PPT、PDF 的视觉质量测试里，它排到了 GPT-6.3 Astra 之前。据量子位报道，发布前布林曾召集会议重新分配算力。
+        </p>
+        <div class="why"><b>为什么重要</b>能力打平之后，价格就是护城河。模型层的价格战，正在把“AI 很贵”这句话一点点变便宜。</div>
+      </article>
+
+      <article class="article">
+        <h3>本周快讯</h3>
+        <ul class="news">
+          <li><b>腾讯混元</b><span>Hy Image3.5 发布，盲测综合提升超 30%，新增透明图、组图生成；API 生成 2K 图 <em>0.2 元/张</em>。</span></li>
+          <li><b>Meta</b><span>明年 1 月起给员工每月发 AI Token 额度，按岗位分五档。</span></li>
+          <li><b>SK 海力士</b><span>在 IEDM 2026 上公布下一代 HBM 研究：AOS 3D DRAM 能效最高提升 22%。</span></li>
+          <li><b>王毅</b><span>12 月 19 日在上海出席世界人工智能合作组织理事会，宣布六项举措：帮成员国训练主权大模型、共建开源生态、提供培训名额、“妈祖”气象预警优先落地等。</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ECONOMY ================= -->
+  <section class="chapter wrap" id="economy" style="--sec:var(--econ)">
+    <div class="chapter-head">
+      <div class="chapter-aside"><span class="num">02</span><span class="name">经济</span></div>
+      <div class="chapter-title">
+        <h2>原油和股票一起涨，<br>黄金反而跌了</h2>
+        <p class="chapter-dek">上周还在避险，这周又开始冒险。</p>
+      </div>
+    </div>
+
+    <div class="chapter-body">
+      <article class="article">
+        <h3>一周行情：费半涨 11%，黄金跌 2%</h3>
+        <p>
+          截至 12 月 18 日收盘，美股三大指数本周齐涨：纳指涨 5.51% 至 <strong>24888.18</strong> 点，标普 500 涨 3.33% 至 7391.33 点，
+          道指涨 1.19% 至 49574.63 点；费城半导体指数涨 <strong>11.2%</strong>。个股里，英伟达涨 10.73%，特斯拉涨 12.65%，耐克跌 7.06%。
+        </p>
+        <p>
+          大宗商品这边反过来了：布伦特原油 2 月合约收于 <strong>90.5 美元/桶</strong>，周涨 6.19%；现货黄金跌 1.97% 至 3657.75 美元/盎司。
+          上周还是“原油跌、黄金涨”，这周正好掉了个头。
+        </p>
+        <div class="spread">
+          <div class="spread-head">
+            <h4>本周涨跌，一张图看完</h4>
+            <span>2026.12.18 收盘</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span class="lbl">费城半导体</span><div class="bar-track"><span class="bar-fill" style="--w:50%"></span></div><span class="val">+11.20%</span></div>
+            <div class="bar-row"><span class="lbl">布伦特原油</span><div class="bar-track"><span class="bar-fill" style="--w:27.6%"></span></div><span class="val">+6.19%</span></div>
+            <div class="bar-row"><span class="lbl">纳斯达克</span><div class="bar-track"><span class="bar-fill" style="--w:24.6%"></span></div><span class="val">+5.51%</span></div>
+            <div class="bar-row"><span class="lbl">标普 500</span><div class="bar-track"><span class="bar-fill" style="--w:14.9%"></span></div><span class="val">+3.33%</span></div>
+            <div class="bar-row"><span class="lbl">道琼斯</span><div class="bar-track"><span class="bar-fill" style="--w:5.3%"></span></div><span class="val">+1.19%</span></div>
+            <div class="bar-row"><span class="lbl">现货黄金</span><div class="bar-track"><span class="bar-fill neg" style="--w:8.8%"></span></div><span class="val neg">-1.97%</span></div>
+          </div>
+          <p class="spread-note">条形以 0 为轴，向右为涨、向左为跌，宽度按 11.2% 满格等比换算。数据：每日经济新闻《一周国际财经》。</p>
+        </div>
+        <div class="why"><b>为什么重要</b>股票和原油同涨、黄金下跌，说明市场这周暂时把“衰退”的担心放下了。但油价这波是供给端出事推上去的，这种涨对通胀不是好消息。</div>
+      </article>
+
+      <article class="article">
+        <h3>霍尔木兹又紧了：24 小时 8 艘油轮遇袭，布油站上 90 美元</h3>
+        <figure class="wide">
+          <img class="ph" src="assets/w51/tanker.webp" alt="北海海面上的一艘油轮">
+          <figcaption>北海的一艘油轮。霍尔木兹一紧，全球油价跟着跳。<span>图 / Wikimedia Commons</span></figcaption>
+        </figure>
+        <p>
+          伊朗革命卫队称，两艘“违规”油轮在霍尔木兹海峡触雷起火；伊方还称，24 小时内袭击了至少 8 艘油轮。
+          胡塞武装称袭击了沙特贾赞地区的三座发电站。八国外长在柏林开会，讨论通航安全。
+        </p>
+        <p>
+          布油一周涨 6.19%。这条海峡每天通过全球约五分之一的石油贸易，一紧，运费、保险费、电价都会跟着动。
+        </p>
+        <div class="why"><b>为什么重要</b>油价涨不可怕，可怕的是它把刚稳住的通胀预期又顶起来。下个月看各国央行的会议纪要，绕不开这一条。</div>
+      </article>
+
+      <article class="article">
+        <h3>日本加息到 1.5%，31 年来最高</h3>
+        <p>
+          12 月 18 日，日本央行把政策利率从 1.25% 上调到 <strong>1.5%</strong>。这是今年第三次加息，也是 1989 年泡沫经济以来最快的一轮，
+          利率回到 31 年来的最高水平。
+        </p>
+        <p>
+          前一天，英国央行以 5:4 的微弱多数维持 4.0% 不变，而市场原本押注加息的概率约 80%。
+        </p>
+        <div class="why"><b>为什么重要</b>便宜了三十年的日元资金正在变贵。全球有大量资金是借日元去投资的，日本加息意味着这些钱的成本在上升——这是今年最后一只“灰犀牛”。</div>
+      </article>
+
+      <article class="article">
+        <h3>国内的三个温度计：用电 +4.3%，快递将破 2000 亿件，海南免签入境 +32.6%</h3>
+        <p>
+          国家能源局：11 月全社会用电量 <strong>8720 亿千瓦时</strong>，同比 +4.3%，比 9、10 月分别加快 3.1 和 2.8 个百分点，
+          是下半年最高增速。国家邮政局：前 11 个月快递业务量 1869.9 亿件，同比 +3.5%，年内将突破 2000 亿件。
+        </p>
+        <p>
+          海口边检：海南封关以来出入境人员 316 万人次，同比 +18.3%，创历史新高；免签入境外籍旅客 79 万人次，同比 +32.6%。
+        </p>
+        <div class="why"><b>为什么重要</b>用电和快递是最“土”的两个指标，也最不会说谎：工厂在转，包裹在动，人在流动。内需的底子还在。</div>
+      </article>
+
+      <article class="article">
+        <h3>本周快讯</h3>
+        <ul class="news">
+          <li><b>美光</b><span>2027 财年 Q1 营收 <em>636.13 亿美元</em>，同比 +366%，调整后毛利率 87%。但股价当周跌 6.22%——市场担心的是环比增速要从约 17% 降到约 7%。</span></li>
+          <li><b>消费者</b><span>密歇根大学 12 月消费者信心终值 56.4（11 月 51.5），连续第二个月回升；一年期通胀预期从 3.7% 降到 3.5%。</span></li>
+          <li><b>英伟达</b><span>要当“包租公”：保留海外数据中心服务器所有权、按 GPU 小时收租并与云厂商分成。伯恩斯坦测算，1GW 算力五年租赁回报约 521 亿美元，直接卖约 241 亿美元。</span></li>
+          <li><b>尊界 V800</b><span>三部门联合通报制动踏板支架断裂调查：支架结构强度设计存在问题，已制定召回方案。</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats">
+    <div class="stats-wrap">
+      <p class="stats-title">本周五个数字</p>
+      <div class="stats-inner">
+        <div class="stat"><b>1200<em>美元</em></b><span>Skydive 最快模式每小时，按积分额度折算</span></div>
+        <div class="stat"><b>10<em>亿</em></b><span>谷歌与 FTC 和解罚款，COPPA 史上最高</span></div>
+        <div class="stat"><b>2<em>万亿</em></b><span>Anthropic 市值（美元），本周涨 27.48%</span></div>
+        <div class="stat"><b>90.5</b><span>布伦特原油收盘，美元/桶，周涨 6.19%</span></div>
+        <div class="stat"><b>1215</b><span>湘博世界玉文化展展品，件（组）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CULTURE ================= -->
+  <section class="chapter wrap" id="culture" style="--sec:var(--culture)">
+    <div class="chapter-head">
+      <div class="chapter-aside"><span class="num">03</span><span class="name">人文</span></div>
+      <div class="chapter-title">
+        <h2>玉、电影，和<br>两个安静的展</h2>
+        <p class="chapter-dek">一边是五千年前的玉琮，一边是上映三天的超级英雄。人愿意为什么排队，答案没变。</p>
+      </div>
+    </div>
+
+    <div class="chapter-body">
+      <article class="article">
+        <h3>湘博把全世界 1215 件（组）玉器搬来了</h3>
+        <figure class="wide">
+          <img class="ph" src="assets/w51/jade06.webp" alt="良渚文化玉琮">
+          <figcaption>良渚文化玉琮（新石器时代）。玉是“把石头做成意义”的典型。<span>图 / Wikimedia Commons（CC0）</span></figcaption>
+        </figure>
+        <p>
+          12 月 18 日，湖南省博物馆“地球之灵——世界玉文化展”正式开展，展到明年 6 月 6 日。展览联合国内近 <strong>60 家</strong>文博机构，
+          筹备三年，把中国、墨西哥、新西兰三大玉文化体系的 <strong>1215 件（组）</strong>玉器摆到了一起。
+        </p>
+        <p>
+          这是湘博建馆 70 周年的重磅展览，也是迄今国内规模最大的玉文化主题原创展。
+        </p>
+        <div class="why"><b>为什么重要</b>玉器没有金属工具、没有机器，靠人手一点点磨出来。看玉会明白一件事：有些东西的价值，恰恰在于它慢。</div>
+      </article>
+
+      <article class="article">
+        <h3>复联 5 首日 2.62 亿：情怀赢了开局，没赢口碑</h3>
+        <p>
+          12 月 16 日（周三），《复仇者联盟 5》在内地上映，比北美早两天。首日票房（不含预售）<strong>2.62 亿元</strong>，
+          到 12 月 17 日 18 时含预售 4.8 亿元；首日排片占比 75%，票房占比 98%，IMAX 厅票价过百，仍然近乎满座。
+        </p>
+        <p>
+          但口碑是两极的：烂番茄新鲜度 44%，豆瓣 6.0，首日大盘退票率 16%，猫眼把最终预测从 22 亿下调到 14 亿。
+        </p>
+        <div class="why"><b>为什么重要</b>首日靠的是十年攒下的情分，长线靠的是片子本身。这一周的票房曲线说明：观众愿意为情怀买一次单，但不会买第二次。</div>
+      </article>
+
+      <article class="article">
+        <h3>两个安静的展：汉代的墓，和一个导演的舞台</h3>
+        <p>
+          12 月 11 日，“当年万里觅封侯——关中地区西汉列侯墓考古成果展”在咸阳汉景帝阳陵博物院开展。
+          展览依托近年关中地区西汉列侯墓的考古新发现，展品里包括西安白鹿原栗家村汉墓出土的舞女俑。
+        </p>
+        <p>
+          另一个展更安静：国家典籍博物馆的“佐临意境——纪念黄佐临诞辰 120 周年展”，12 月 1 日开展，展到 2027 年 1 月 3 日，免费。
+          黄佐临（1906—1994）一生导演了逾百台戏剧和 13 部电影，提出“写意戏剧观”，和焦菊隐并称“北焦南黄”。
+          展品里有萧伯纳送他的羊皮照相册，还有一台英文打字机。
+        </p>
+        <div class="why"><b>为什么重要</b>汉墓展靠新出土的东西，黄佐临展靠留下来的人。两种“传下去”：一种埋在地下被挖出来，一种留在台上被重演。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="quote">
+    <p>AI 的单价在跌，用 AI 的账单在涨。</p>
+    <cite>本期观察</cite>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section class="next wrap">
+    <div class="next-head">
+      <h2>下周看什么</h2>
+      <span>12.21 — 12.27</span>
+    </div>
+    <ol>
+      <li><time>12 月 21 日</time><span class="what">星舰第 16 次试飞<small>北京时间 05:00 左右，尝试飞船与助推器双回收；备选 21、22 日</small></span></li>
+      <li><time>下周</time><span class="what">Anthropic 纳入纳斯达克 100<small>被动买入估算约 190 亿美元</small></span></li>
+      <li><time>12 月 25 日</time><span class="what">美股休市<small>圣诞节</small></span></li>
+      <li><time>12 月 31 日</time><span class="what">《沙丘 3》跨年上映<small>三部曲终章</small></span></li>
+      <li><time>2027.01.04</time><span class="what">星舰下一个发射窗口<small>若 12 月 22 日前未发射，将暂停至这天</small></span></li>
+    </ol>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="sources">
+    <div class="wrap">
+      <h2>本期来源</h2>
+      <p class="note">数据截至 2026 年 12 月 20 日 15:30（北京时间）。行情为 12 月 18 日美股收盘。</p>
+      <ol>
+        <li><a href="https://www.jiemian.com/article/15410252.html" target="_blank" rel="noopener">界面新闻 · AI 早报：谷歌和解、腾讯混元、Meta 额度<span>2026-12-18</span></a></li>
+        <li><a href="https://www.nbd.com.cn/articles/2026-12-19/4629238.html" target="_blank" rel="noopener">每日经济新闻 · 一周国际财经：Skydive、英伟达“包租公”、美光、一周行情<span>2026-12-19</span></a></li>
+        <li><a href="https://finance.sina.com.cn/jjxw/2026-12-20/doc-inketuut9778950.shtml" target="_blank" rel="noopener">新浪财经 / 新华财经 · 早报：王毅六项举措、用电量、快递、尊界召回<span>2026-12-20</span></a></li>
+        <li><a href="https://www.workercn.cn/c/2026-12-18/8965593.shtml" target="_blank" rel="noopener">中工网 / 北京日报 · 《复联 5》首日票房 2.62 亿<span>2026-12-18</span></a></li>
+        <li><a href="https://www.shobserver.com/2026-12-18/1054591.html" target="_blank" rel="noopener">新民晚报 · 《复联 5》豆瓣开分 6.0<span>2026-12-18</span></a></li>
+        <li><a href="https://hunan.gov.cn/hnszf/hnyw/jdt2/202612/t20261216_34127921.html" target="_blank" rel="noopener">湖南省政府 · 世界玉文化展 12 月 18 日开展<span>2026-12-16</span></a></li>
+        <li><a href="https://www.nlc.cn//nmcb/bwgjj/xjzl/20261203_2655295.shtml" target="_blank" rel="noopener">国家图书馆 · 纪念黄佐临诞辰 120 周年展<span>2026-12-03</span></a></li>
+        <li><a href="https://www.qbitai.com/2026/12/302131.html" target="_blank" rel="noopener">量子位 · Gemini Helium 追平 Claude Opus 5.5<span>2026-12-18</span></a></li>
+        <li><a href="https://www.stcn.com/article/detail/3602576.html" target="_blank" rel="noopener">证券时报 · 美光 2027 财年 Q1 财报<span>2026-12-18</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="foot wrap">
+    <span>本周周报 · 第 51 周 · 2026.12.14—12.20</span>
+    <span>编辑整理：Dandan008 · 封面与配图：Wikimedia Commons</span>
+  </div>
+
+</main>
+
+<script>
+(function(){
+  var bar = document.getElementById('progressBar');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p.toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          var i = sections.indexOf(e.target);
+          links.forEach(function(l,j){ l.classList.toggle('active', i === j); });
+        }
+      });
+    }, {rootMargin:'-30% 0px -55% 0px', threshold:0});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>
+
+<a class="wk-back" href="../index.html">← 周报目录</a>
+<style>
+.wk-back{position:fixed;top:14px;right:14px;z-index:90;display:inline-flex;align-items:center;
+padding:8px 13px;background:rgba(6,8,12,.78);border:1px solid rgba(88,166,255,.38);color:#eaf2ff;
+font:600 12px/1 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;letter-spacing:.06em;
+text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4);
+transition:color .2s,border-color .2s,box-shadow .2s}
+.wk-back:hover{color:#58a6ff;border-color:#58a6ff;box-shadow:0 0 18px rgba(88,166,255,.28)}
+@media print{.wk-back{display:none}}
+</style>
+</body>
+</html>
